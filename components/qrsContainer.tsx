@@ -1,8 +1,6 @@
-import { StyleSheet, Text, View } from "react-native";
+import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 import { Image } from "expo-image";
 import { Account } from "../@types/account";
-import { GridList, Card } from "react-native-ui-lib";
-import { Spacings } from "react-native-ui-lib/src/style";
 import { EventPressCoords } from "../@types/EventPress";
 import { useGlobalStore } from "./store";
 
@@ -26,26 +24,26 @@ const QRDisplayContainer = ({
 	const { activeAccount, setActiveAccount, setSelectedAccount } =
 		useGlobalStore();
 
+	const isSelected = !!activeAccount && account.id === activeAccount.id;
+
 	return (
-		<Card
-			flex
-			center
-			enableShadow
-			height={150}
-			selected={!!activeAccount && account.id === activeAccount.id}
-			borderRadius={18}
-			containerStyle={styles.qrContainer}
+		<Pressable
+			style={({ pressed }) => [
+				styles.qrContainer,
+				isSelected && styles.qrContainerSelected,
+				pressed && styles.qrContainerPressed,
+			]}
 			onPress={() => {
 				activeAccount && account.id === activeAccount.id
 					? setActiveAccount(null)
 					: setActiveAccount(account);
 			}}
-			onLongPress={(e: any) => {
+			onLongPress={(e) => {
 				console.log(`Settings ${account.id} as active account`);
 				setSelectedAccount(account);
 				setQrMenuLocation({
-					x: e.event.nativeEvent.pageX,
-					y: e.event.nativeEvent.pageY,
+					x: e.nativeEvent.pageX,
+					y: e.nativeEvent.pageY,
 				});
 				showQrMenu();
 			}}
@@ -59,7 +57,7 @@ const QRDisplayContainer = ({
 				contentFit="contain"
 			/>
 			<Text>{account.name}</Text>
-		</Card>
+		</Pressable>
 	);
 };
 
@@ -70,12 +68,13 @@ export const QRsContainer = ({
 }: QRsContainerProps) => {
 	return (
 		<View style={styles.qrsContainer}>
-			<GridList
+			<FlatList
 				data={accounts}
+				keyExtractor={(item) => item.id}
 				numColumns={2}
 				style={styles.qrGridList}
-				itemSpacing={Spacings.s2}
-				listPadding={Spacings.s3}
+				contentContainerStyle={styles.qrGridContent}
+				columnWrapperStyle={styles.qrGridRow}
 				renderItem={({ item }) => (
 					<QRDisplayContainer
 						account={item}
@@ -97,7 +96,31 @@ const styles = StyleSheet.create({
 	qrGridList: {
 		paddingVertical: 10,
 	},
-	qrContainer: { backgroundColor: "#fff" },
+	qrGridContent: {
+		paddingHorizontal: 12,
+		gap: 8,
+	},
+	qrGridRow: {
+		gap: 8,
+	},
+	qrContainer: {
+		flex: 1,
+		maxWidth: "50%",
+		height: 150,
+		alignItems: "center",
+		justifyContent: "center",
+		backgroundColor: "#fff",
+		borderRadius: 18,
+		borderWidth: 2,
+		borderColor: "transparent",
+		boxShadow: "0px 2px 6px rgba(0, 0, 0, 0.15)",
+	},
+	qrContainerSelected: {
+		borderColor: "#5A48F5",
+	},
+	qrContainerPressed: {
+		opacity: 0.8,
+	},
 	bankLogos: {
 		width: 150,
 		height: 80,
