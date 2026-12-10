@@ -1,0 +1,10 @@
+{
+  "name": "tar",
+  "version": "8.1.7-compat.0",
+  "private": true,
+  "description": "CommonJS shim over tar@8 for packages that default-import tar (e.g. @expo/cli). See README.md.",
+  "main": "index.js",
+  "dependencies": {
+    "tar-patched": "npm:tar@^8.1.7"
+  }
+}
