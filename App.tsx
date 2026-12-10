@@ -285,7 +285,7 @@ export default function App() {
 								barcodeScannerSettings={{
 									barcodeTypes: ["qr"],
 								}}
-								style={StyleSheet.absoluteFillObject}
+								style={StyleSheet.absoluteFill}
 							>
 								<FAB
 									icon="close"

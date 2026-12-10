@@ -1,11 +1,9 @@
 module.exports = function (api) {
 	api.cache(true);
 	return {
+		// babel-preset-expo already handles `export * as ns` syntax and adds the
+		// react-native-worklets (Reanimated 4) plugin automatically.
 		presets: ["babel-preset-expo"],
-		plugins: [
-			"@babel/plugin-proposal-export-namespace-from",
-			"react-native-reanimated/plugin",
-			"react-native-paper/babel",
-		],
+		plugins: ["react-native-paper/babel"],
 	};
 };

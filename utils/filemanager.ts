@@ -1,4 +1,4 @@
-import * as FileSystem from "expo-file-system";
+import * as FileSystem from "expo-file-system/legacy";
 import { Account } from "../@types/account";
 
 const dataDir = FileSystem.documentDirectory + "data/";
